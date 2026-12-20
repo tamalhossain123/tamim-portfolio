@@ -107,18 +107,32 @@
 /* ---------- showreel ---------- */
 .showreel-panel {
   position: relative; border-radius: var(--radius-lg); overflow: hidden;
-  background: linear-gradient(120deg, #2a2140, #262a33 55%, #1d2430);
-  border: 1px solid var(--line); aspect-ratio: 16 / 7.2; min-height: 320px;
+  width: 100%; max-width: 100%;
+  background-color: #232733;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.13) 1.6px, transparent 1.7px),
+    radial-gradient(720px 380px at 18% 0%, rgba(124,92,255,0.28), transparent 62%),
+    linear-gradient(120deg, #2a2140, #262a33 55%, #1d2430);
+  background-size: 14px 14px, auto, auto;
+  border: 1px solid var(--line);
+  min-height: clamp(360px, 40vw, 500px);
+  padding: clamp(2.6rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
   display: grid; place-items: center; text-align: center;
+  animation: showreelDots 14s linear infinite;
+}
+@keyframes showreelDots {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 140px 70px, 0 0, 0 0; }
 }
 .showreel-panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.showreel-inner { position: relative; z-index: 2; padding: 2rem; }
+.showreel-inner { position: relative; z-index: 2; width: min(760px, 100%); min-width: 0; }
 .showreel-inner .big {
-  font-size: clamp(2rem, 5.8vw, 4.1rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.02em;
+  font-size: clamp(1.85rem, 5.6vw, 4.1rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .showreel-inner .big span { color: transparent; -webkit-text-stroke: 2px var(--primary); }
 .play-btn {
-  margin: 1.6rem auto 0; width: 82px; height: 82px; border-radius: 50%;
+  margin: 1.8rem auto 0; width: clamp(68px, 9vw, 82px); height: clamp(68px, 9vw, 82px); border-radius: 50%;
   background: var(--primary); color: #fff; border: none; display: grid; place-items: center;
   box-shadow: 0 0 0 0 rgba(124,92,255,0.5); animation: playPulse 2.2s infinite;
   transition: transform 0.3s ease;
@@ -428,7 +442,12 @@
   .nav-links, .nav-cta .btn { display: none; }
   .menu-btn { display: grid; }
   .hero-grid, .about-grid, .contact-panel { grid-template-columns: 1fr; }
-  .hero-visual { order: -1; width: min(380px, 88%); margin-top: 1rem; }
+  .hero-visual { order: -1; width: min(380px, 88%); margin-top: 3rem; }
+  /* badges sit on the frame edges, never over the face */
+  .hero-badge.loc { top: -38px; right: 1%; padding: 0.6rem 0.9rem; font-size: 0.86rem; }
+  .hero-badge.loc small { font-size: 0.72rem; }
+  .hero-badge.exp { left: -2%; bottom: 7%; padding: 0.6rem 0.9rem; font-size: 0.86rem; }
+  .hero-badge.exp b { font-size: 1.15rem; }
   .exp-row { grid-template-columns: 1fr; gap: 0.7rem; }
   .service-row { grid-template-columns: 1fr auto; }
   .service-num { display: none; }
@@ -441,7 +460,7 @@
   .hero-stats { grid-template-columns: 1fr; }
   .hero-stat + .hero-stat { border-left: none; border-top: 1px solid var(--line); }
   .form-row { grid-template-columns: 1fr; }
-  .hero-badge.exp { left: 0; }
+  .hero-badge.exp { left: -1%; }
   .hero-badge.loc { right: 0; }
   .whatsapp-float span { display: none; }
   .whatsapp-float { padding: 0.9rem; border-radius: 50%; }
