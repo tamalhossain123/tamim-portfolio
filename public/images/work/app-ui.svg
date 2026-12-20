@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#14261F"/>
+<circle cx="90" cy="70" r="130" fill="#22C55E" opacity="0.18"/>
+<circle cx="740" cy="450" r="150" fill="#B8F1CC" opacity="0.14"/>
+<rect x="330" y="60" width="170" height="340" rx="28" fill="#0E1512"/><rect x="345" y="85" width="140" height="290" rx="18" fill="#22C55E" opacity="0.25"/><circle cx="415" cy="170" r="42" fill="none" stroke="#22C55E" stroke-width="14"/><rect x="365" y="245" width="100" height="14" rx="7" fill="#B8F1CC"/><rect x="365" y="275" width="70" height="14" rx="7" fill="#ffffff" opacity="0.7"/><rect x="365" y="320" width="100" height="34" rx="17" fill="#22C55E"/>
+<text x="56" y="215" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="1">FIT</text>
+<text x="56" y="292" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#22C55E" letter-spacing="1">TRACK</text>
+<rect x="58" y="322" width="92" height="10" rx="5" fill="#B8F1CC"/>
+<text x="58" y="368" font-family="Arial, sans-serif" font-size="21" fill="#FFFFFF" opacity="0.75">Placeholder artwork — replace in admin</text>
+</svg>

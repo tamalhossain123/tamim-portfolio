@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#2A1A4A"/>
+<circle cx="90" cy="70" r="130" fill="#7C5CFF" opacity="0.18"/>
+<circle cx="740" cy="450" r="150" fill="#7C5CFF" opacity="0.14"/>
+<circle cx="560" cy="150" r="120" fill="#7C5CFF"/><circle cx="560" cy="150" r="78" fill="#7C5CFF"/><path d="M430 400 Q560 300 700 400 L700 450 L430 450 Z" fill="#7C5CFF" opacity="0.55"/>
+<text x="56" y="215" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="1">MUSIC</text>
+<text x="56" y="292" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#7C5CFF" letter-spacing="1">FEST</text>
+<rect x="58" y="322" width="92" height="10" rx="5" fill="#7C5CFF"/>
+<text x="58" y="368" font-family="Arial, sans-serif" font-size="21" fill="#FFFFFF" opacity="0.75">Placeholder artwork — replace in admin</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#332211"/>
+<circle cx="90" cy="70" r="130" fill="#FFC24B" opacity="0.18"/>
+<circle cx="740" cy="450" r="150" fill="#7C5CFF" opacity="0.14"/>
+<rect x="360" y="70" width="190" height="330" rx="16" fill="#FFC24B"/><rect x="360" y="70" width="190" height="70" rx="16" fill="#000" opacity="0.25"/><circle cx="455" cy="225" r="52" fill="#332211"/><circle cx="455" cy="225" r="30" fill="#7C5CFF"/><rect x="400" y="315" width="110" height="14" rx="7" fill="#332211"/>
+<text x="56" y="215" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="1">AROMA</text>
+<text x="56" y="292" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FFC24B" letter-spacing="1">COFFEE</text>
+<rect x="58" y="322" width="92" height="10" rx="5" fill="#7C5CFF"/>
+<text x="58" y="368" font-family="Arial, sans-serif" font-size="21" fill="#FFFFFF" opacity="0.75">Placeholder artwork — replace in admin</text>
+</svg>

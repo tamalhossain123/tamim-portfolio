@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#10222E"/>
+<circle cx="90" cy="70" r="130" fill="#2BB3C0" opacity="0.18"/>
+<circle cx="740" cy="450" r="150" fill="#FFFFFF" opacity="0.14"/>
+<rect x="270" y="90" width="430" height="290" rx="18" fill="#0D1218"/><rect x="270" y="90" width="430" height="42" rx="18" fill="#ffffff" opacity="0.12"/><circle cx="300" cy="111" r="7" fill="#2BB3C0"/><circle cx="325" cy="111" r="7" fill="#FFFFFF"/><rect x="300" y="165" width="180" height="22" rx="6" fill="#FFFFFF"/><rect x="300" y="205" width="240" height="12" rx="6" fill="#ffffff" opacity="0.55"/><rect x="300" y="230" width="200" height="12" rx="6" fill="#ffffff" opacity="0.35"/><rect x="300" y="275" width="110" height="36" rx="18" fill="#2BB3C0"/><rect x="540" y="165" width="130" height="145" rx="14" fill="#2BB3C0" opacity="0.35"/>
+<text x="56" y="215" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="1">SHOP</text>
+<text x="56" y="292" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#2BB3C0" letter-spacing="1">ONLINE</text>
+<rect x="58" y="322" width="92" height="10" rx="5" fill="#FFFFFF"/>
+<text x="58" y="368" font-family="Arial, sans-serif" font-size="21" fill="#FFFFFF" opacity="0.75">Placeholder artwork — replace in admin</text>
+</svg>

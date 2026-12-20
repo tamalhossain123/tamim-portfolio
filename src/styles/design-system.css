@@ -1,0 +1,232 @@
+/* ============================================================
+   Design system — Tamim Hossain portfolio
+   Dark charcoal + electric violet, artistic brush/paint motifs.
+   One global typography system, fluid clamp() scale.
+   ============================================================ */
+:root {
+  --bg: #21242b;
+  --bg-2: #262a33;
+  --card: #2e333e;
+  --card-2: #343a47;
+  --line: rgba(255, 255, 255, 0.09);
+  --primary: #7c5cff;
+  --primary-strong: #6a45f5;
+  --primary-bright: #9d85ff;
+  --primary-soft: rgba(124, 92, 255, 0.14);
+  --green: #22c55e;
+  --amber: #ffc24b;
+  --pink: #ff4d8d;
+  --teal: #2bb3c0;
+  --text: #ffffff;
+  --muted: #b8bcc9;
+  --muted-2: #8f94a5;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --container: 1240px;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-brush: var(--font-caveat), "Caveat", cursive;
+
+  /* one type scale for every device — headings kept a step smaller
+     than the first build so sections breathe and read clean */
+  --fs-hero: clamp(2.55rem, 7vw, 5.2rem);
+  --fs-h2: clamp(1.75rem, 3.9vw, 2.75rem);
+  --fs-h3: clamp(1.12rem, 1.9vw, 1.38rem);
+  --fs-body: clamp(0.98rem, 1.15vw, 1.08rem);
+  --fs-small: 0.88rem;
+  --fs-eyebrow: clamp(1.05rem, 1.6vw, 1.3rem);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: auto; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--primary); color: #fff; }
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--primary-strong); border-radius: 99px; border: 2px solid var(--bg-2); }
+html { scrollbar-color: var(--primary-strong) var(--bg-2); }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+h1, h2, h3, h4 { line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; }
+p { color: var(--muted); }
+
+.container { width: min(var(--container), 100% - 3rem); margin-inline: auto; }
+section { position: relative; padding: clamp(4.5rem, 9vw, 7.5rem) 0; overflow: hidden; }
+
+.eyebrow {
+  font-family: var(--font-brush);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  color: var(--primary-bright);
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  transform: rotate(-2deg);
+}
+.eyebrow::before {
+  content: ""; width: 34px; height: 8px; border-radius: 99px;
+  background: var(--primary);
+  clip-path: polygon(0 35%, 92% 0, 100% 55%, 8% 100%);
+  transform-origin: left center;
+  animation: eyebrowDash 2.8s ease-in-out infinite alternate;
+}
+@keyframes eyebrowDash {
+  from { scale: 0.72 1; rotate: -3deg; }
+  to { scale: 1.18 1.25; rotate: 2deg; }
+}
+.eyebrow { animation: eyebrowSway 6s ease-in-out infinite alternate; }
+@keyframes eyebrowSway { from { rotate: -1deg; } to { rotate: 1.2deg; } }
+.section-title { font-size: var(--fs-h2); margin: 0.55rem 0 1rem; max-width: 18ch; }
+.section-title .accent { color: var(--primary-bright); }
+.section-head { margin-bottom: clamp(2.2rem, 5vw, 3.6rem); position: relative; z-index: 2; }
+.section-head.center { text-align: center; }
+.section-head.center .section-title { margin-inline: auto; }
+.section-head p { max-width: 62ch; }
+.section-head.center p { margin-inline: auto; }
+.section-num {
+  font-family: var(--font-brush); color: var(--muted-2);
+  font-size: 1.3rem; font-weight: 700; margin-right: 0.5rem;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.85rem 1.7rem; border-radius: 99px;
+  font-weight: 600; font-size: 0.98rem; line-height: 1;
+  border: 2px solid var(--primary);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--primary-strong); color: #fff; }
+.btn-primary:hover { background: transparent; color: #fff; transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: #fff; }
+.btn-ghost:hover { background: var(--primary); transform: translateY(-2px); }
+.btn-dark { background: var(--card); border-color: var(--line); color: #fff; }
+.btn-dark:hover { border-color: var(--primary); color: var(--primary-bright); transform: translateY(-2px); }
+
+/* ---------- paint motifs: everything decorative moves ----------
+   Continuous, gentle, unsynchronised (per-placement --dur/--delay).
+   Motion uses the independent translate/rotate/scale properties so it
+   composes with positioning transforms and GSAP entrances. */
+.brush-edge {
+  position: absolute; pointer-events: none; z-index: 0;
+  opacity: 0.9;
+  transform: scaleX(var(--flip, 1));
+  animation: brushDrift var(--dur, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes brushDrift {
+  from { translate: 0 0; rotate: -0.6deg; }
+  to { translate: 26px 10px; rotate: 0.8deg; }
+}
+.splatter {
+  position: absolute; pointer-events: none; z-index: 0;
+  animation: blobFloat var(--dur, 8s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: translate, rotate, scale;
+}
+@keyframes blobFloat {
+  from { translate: 0 0; rotate: -3deg; scale: 1; }
+  50% { translate: 8px -14px; rotate: 2deg; scale: 1.045; }
+  to { translate: -6px -24px; rotate: 5deg; scale: 0.98; }
+}
+.splatter .drop { animation: dropPulse 3.6s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+.splatter .drop:nth-of-type(2) { animation-delay: -0.9s; }
+.splatter .drop:nth-of-type(3) { animation-delay: -1.8s; }
+.splatter .drop:nth-of-type(4) { animation-delay: -2.6s; }
+.splatter .drop:nth-of-type(5) { animation-delay: -1.3s; }
+@keyframes dropPulse { from { scale: 0.75; opacity: 0.55; } to { scale: 1.3; opacity: 1; } }
+.halftone {
+  background-image: radial-gradient(rgba(255,255,255,0.16) 1.6px, transparent 1.7px);
+  background-size: 14px 14px;
+  animation: halftoneDrift 14s linear infinite;
+}
+@keyframes halftoneDrift { to { background-position: 140px 70px; } }
+.squiggle {
+  position: absolute; pointer-events: none; z-index: 0;
+  animation: squiggleBob var(--dur, 5.5s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.squiggle.spiral { animation-name: spiralSway; }
+@keyframes squiggleBob {
+  from { translate: 0 0; rotate: -2deg; }
+  to { translate: 10px -12px; rotate: 2.5deg; }
+}
+@keyframes spiralSway {
+  from { translate: 0 0; rotate: -7deg; scale: 1; }
+  to { translate: -8px -16px; rotate: 9deg; scale: 1.06; }
+}
+/* squiggle / spiral / brush-underline lines draw themselves in a loop */
+.draw-path {
+  stroke-dasharray: 100;
+  animation: drawLoop var(--dur, 5.5s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes drawLoop {
+  0% { stroke-dashoffset: 100; }
+  20% { stroke-dashoffset: 0; }
+  88% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
+}
+.paint-lottie {
+  position: absolute; pointer-events: none; z-index: 0;
+  animation: lottieFloat 8.5s ease-in-out infinite alternate;
+}
+@keyframes lottieFloat {
+  from { translate: 0 0; }
+  to { translate: 6px -14px; }
+}
+.paint-lottie svg { display: block; width: 100%; height: 100%; }
+/* paused while off-screen (toggled from Site.tsx) */
+.motion-paused, .motion-paused * { animation-play-state: paused !important; }
+
+/* ---------- ribbons cursor (React Bits effect) + small dot ---------- */
+.ribbons-cursor {
+  position: fixed; inset: 0; z-index: 95;
+  pointer-events: none;
+}
+.ribbons-cursor canvas { display: block; width: 100%; height: 100%; }
+.cursor-dot {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+  border-radius: 50%; transform: translate(-50%, -50%);
+  width: 7px; height: 7px; background: var(--primary-bright);
+  box-shadow: 0 0 10px rgba(124, 92, 255, 0.85);
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.ribbons-on .cursor-dot { display: block; }
+  body.ribbons-on, body.ribbons-on a, body.ribbons-on button,
+  body.ribbons-on input, body.ribbons-on textarea, body.ribbons-on select,
+  body.ribbons-on label { cursor: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot, .ribbons-cursor { display: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .draw-path { stroke-dashoffset: 0 !important; }
+}
+
+/* ---------- marquee ---------- */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- forms ---------- */
+.field label { display: block; font-size: var(--fs-small); font-weight: 600; margin-bottom: 0.45rem; color: #fff; }
+.field input, .field textarea, .field select {
+  width: 100%; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 0.9rem 1.05rem; color: #fff;
+  font-family: inherit; font-size: 1rem; outline: none;
+  transition: border-color 0.25s ease;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); }
+.field textarea { resize: vertical; min-height: 140px; }

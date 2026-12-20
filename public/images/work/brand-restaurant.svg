@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#20160F"/>
+<circle cx="90" cy="70" r="130" fill="#E8B34B" opacity="0.18"/>
+<circle cx="740" cy="450" r="150" fill="#FFF3D6" opacity="0.14"/>
+<circle cx="520" cy="200" r="105" fill="none" stroke="#E8B34B" stroke-width="22"/><path d="M465 260 L520 140 L575 260" fill="none" stroke="#FFF3D6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="215" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="1">SAFFRON</text>
+<text x="56" y="292" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#E8B34B" letter-spacing="1">KITCHEN</text>
+<rect x="58" y="322" width="92" height="10" rx="5" fill="#FFF3D6"/>
+<text x="58" y="368" font-family="Arial, sans-serif" font-size="21" fill="#FFFFFF" opacity="0.75">Placeholder artwork — replace in admin</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#3B1530"/>
+<circle cx="90" cy="70" r="130" fill="#FF4D8D" opacity="0.18"/>
+<circle cx="740" cy="450" r="150" fill="#FFC24B" opacity="0.14"/>
+<circle cx="560" cy="150" r="120" fill="#FF4D8D"/><circle cx="560" cy="150" r="78" fill="#FFC24B"/><path d="M430 400 Q560 300 700 400 L700 450 L430 450 Z" fill="#FF4D8D" opacity="0.55"/>
+<text x="56" y="215" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="1">SALE</text>
+<text x="56" y="292" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#FF4D8D" letter-spacing="1">50% OFF</text>
+<rect x="58" y="322" width="92" height="10" rx="5" fill="#FFC24B"/>
+<text x="58" y="368" font-family="Arial, sans-serif" font-size="21" fill="#FFFFFF" opacity="0.75">Placeholder artwork — replace in admin</text>
+</svg>
