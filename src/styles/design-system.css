@@ -186,27 +186,27 @@ section { position: relative; padding: clamp(4.5rem, 9vw, 7.5rem) 0; overflow: h
 /* paused while off-screen (toggled from Site.tsx) */
 .motion-paused, .motion-paused * { animation-play-state: paused !important; }
 
-/* ---------- ribbons cursor (React Bits effect) + small dot ---------- */
+/* ---------- ribbons cursor (React Bits effect) + violet arrow ---------- */
 .ribbons-cursor {
   position: fixed; inset: 0; z-index: 95;
   pointer-events: none;
 }
 .ribbons-cursor canvas { display: block; width: 100%; height: 100%; }
-.cursor-dot {
+.cursor-arrow {
   position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
-  border-radius: 50%; transform: translate(-50%, -50%);
-  width: 7px; height: 7px; background: var(--primary-bright);
-  box-shadow: 0 0 10px rgba(124, 92, 255, 0.85);
+  width: 22px; height: 22px;
+  filter: drop-shadow(0 0 6px rgba(124, 92, 255, 0.85));
   display: none;
 }
+.cursor-arrow svg { display: block; width: 100%; height: 100%; }
 @media (hover: hover) and (pointer: fine) {
-  body.ribbons-on .cursor-dot { display: block; }
+  body.ribbons-on .cursor-arrow { display: block; }
   body.ribbons-on, body.ribbons-on a, body.ribbons-on button,
   body.ribbons-on input, body.ribbons-on textarea, body.ribbons-on select,
   body.ribbons-on label { cursor: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cursor-dot, .ribbons-cursor { display: none !important; }
+  .cursor-arrow, .ribbons-cursor { display: none !important; }
   *, *::before, *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;

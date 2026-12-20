@@ -364,7 +364,7 @@ export default function RibbonsCursor() {
         });
       }
       dot.style.transform =
-        `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%)`;
+        `translate(${event.clientX}px, ${event.clientY}px)`;
       wake();
     };
     const onVisibility = () => {
@@ -409,7 +409,17 @@ export default function RibbonsCursor() {
       <div ref={wrapRef} className="ribbons-cursor" aria-hidden="true">
         <canvas ref={canvasRef} />
       </div>
-      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+      <div ref={dotRef} className="cursor-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M0.6 0.6 L16.6 10.6 L9.1 12.1 L12.6 19.6 L9.4 21 L6 13.4 L0.6 17.6 Z"
+            fill="#7C5CFF"
+            stroke="#B7A6FF"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
     </>
   );
 }
